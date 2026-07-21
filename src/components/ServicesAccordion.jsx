@@ -14,7 +14,7 @@ export default function ServicesAccordion() {
         <div className="acc__list">
           {SERVICES.map((s, i) => (
             <Reveal key={s.code} delay={i * 0.06} as="div">
-              <Link to="/como-trabajamos" className="acc__row">
+              <Link to={`/servicios/${s.code.toLowerCase()}`} className="acc__row">
                 <div className="acc__row-top">
                   <span className="acc__num">#0{i + 1}</span>
                   <h3 className="acc__title">

@@ -102,6 +102,8 @@
   white-space: nowrap;
 }
 
+.nav__actions { display: flex; align-items: center; gap: 10px; }
+
 .nav__cta:hover {
   background: var(--accent);
 }

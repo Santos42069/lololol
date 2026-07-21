@@ -62,7 +62,7 @@ function ProjectCard({ project, index }) {
 
           <div className="projects__divider" />
 
-          <Link to="/contactanos" className="projects__cta">
+          <Link to={`/proyectos/${project.id}`} className="projects__cta">
             <span className="projects__cta-text">Ver proyecto</span>
             <span className="projects__cta-circle">↗</span>
           </Link>

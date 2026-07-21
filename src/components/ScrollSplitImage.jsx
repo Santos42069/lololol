@@ -21,11 +21,12 @@ export default function ScrollSplitImage() {
     offset: ['start start', 'end end'],
   })
 
-  const gap = useTransform(scrollYProgress, [0, 0.55, 1], [0, 22, 46])
+  // Every motion value reaches its final state at 55% and clamps there.
+  const gap = useTransform(scrollYProgress, [0, 0.55], [0, 46], { clamp: true })
   // The reveal wrapper only ever fades UP to visible and holds — it
   // never maps back toward 0 later in the scroll range.
   const revealOpacity = useTransform(scrollYProgress, [0.22, 0.42], [0, 1], { clamp: true })
-  const frameScale = useTransform(scrollYProgress, [0, 1], [1, 0.94])
+  const frameScale = useTransform(scrollYProgress, [0, 0.55], [1, 0.94], { clamp: true })
 
   return (
     <section className="split" ref={containerRef}>

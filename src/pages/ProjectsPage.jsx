@@ -37,7 +37,7 @@ export default function ProjectsPage() {
                   <p className="portfolio__number">0{index + 1}</p>
                   <h2>{project.title}</h2>
                   <p className="portfolio__desc">{project.desc}</p>
-                  <Link to="/contactanos" className="portfolio__link">Hablemos de tu proyecto <b>↗</b></Link>
+                  <Link to={`/proyectos/${project.id}`} className="portfolio__link">Ver caso completo <b>↗</b></Link>
                 </div>
               </motion.div>
             </article>

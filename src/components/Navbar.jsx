@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
+import ThemeToggle from './ThemeToggle.jsx'
 import './Navbar.css'
 
 const LINKS = [
   { label: 'Inicio', href: '#hero', type: 'anchor' },
   { label: 'Nosotros', href: '/sobre-fokus', type: 'route' },
   { label: 'Proyectos', href: '/proyectos', type: 'route' },
-  { label: 'Servicios', href: '#servicios', type: 'anchor' },
+  { label: 'Servicios', href: '/servicios', type: 'route' },
   { label: 'Contacto', href: '/contactanos', type: 'route' },
 ]
 
@@ -72,9 +73,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <Link to="/contactanos" className="nav__cta">
-          Hablemos
-        </Link>
+        <div className="nav__actions"><ThemeToggle /><Link to="/contactanos" className="nav__cta">Hablemos</Link></div>
 
         <button
           className={`nav__toggle ${open ? 'is-open' : ''}`}

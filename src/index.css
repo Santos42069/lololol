@@ -5,16 +5,16 @@
    high-energy color in an otherwise disciplined system.
 --------------------------------------------------------- */
 :root {
-  --bg: #0a0a0a;
-  --bg-soft: #121212;
-  --surface: #16161a;
-  --surface-line: #2a2a2e;
-  --text: #f3f3ef;
-  --text-muted: #9a9a9e;
-  --text-faint: #56565c;
-  --accent: #c6ff3d;
-  --accent-dim: #8fb52c;
-  --accent-wash: rgba(198, 255, 61, 0.08);
+  --bg: #071f18;
+  --bg-soft: #0b2e24;
+  --surface: #10392c;
+  --surface-line: rgba(255, 255, 255, 0.18);
+  --text: #ffffff;
+  --text-muted: #c7d5cf;
+  --text-faint: #7f9b90;
+  --accent: #a37e2c;
+  --accent-dim: #805f1d;
+  --accent-wash: rgba(163, 126, 44, 0.18);
 
   --font-display: 'Unbounded', 'Arial Black', sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -24,6 +24,19 @@
   --edge: clamp(20px, 5vw, 72px);
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.theme-light {
+  --bg: #f8f6ee;
+  --bg-soft: #e9f0e9;
+  --surface: #ffffff;
+  --surface-line: rgba(0, 96, 57, 0.22);
+  --text: #006039;
+  --text-muted: #376b55;
+  --text-faint: #6d8c7d;
+  --accent: #a37e2c;
+  --accent-dim: #805f1d;
+  --accent-wash: rgba(163, 126, 44, 0.18);
 }
 
 * {
