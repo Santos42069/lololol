@@ -13,7 +13,7 @@ export default function JoinCTA() {
           ¡Únete a fokus!
         </Reveal>
         <Reveal delay={0.2} as="p" className="join__text">
-          Cuéntanos qué quieres lograr y te mostramos cómo llegar ahí.
+          Cuéntanos tus metas y te mostramos cómo llegar a ellas.
         </Reveal>
         <Reveal delay={0.3}>
           <Link to="/contactanos" className="btn btn-solid join__btn">

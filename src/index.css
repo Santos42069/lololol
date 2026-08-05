@@ -1,3 +1,5 @@
+@import './theme-overrides.css';
+
 /* ---------------------------------------------------------
    FOKUS — Design tokens
    Palette: near-black stage, off-white type, one signature
@@ -5,16 +7,18 @@
    high-energy color in an otherwise disciplined system.
 --------------------------------------------------------- */
 :root {
-  --bg: #071f18;
-  --bg-soft: #0b2e24;
-  --surface: #10392c;
-  --surface-line: rgba(255, 255, 255, 0.18);
-  --text: #ffffff;
-  --text-muted: #c7d5cf;
-  --text-faint: #7f9b90;
-  --accent: #a37e2c;
-  --accent-dim: #805f1d;
-  --accent-wash: rgba(163, 126, 44, 0.18);
+  --bg: #0b1420;
+  --bg-soft: #132033;
+  --surface: #1c2d45;
+  --surface-line: rgba(255,255,255,.10);
+
+  --text: #f6f9fc;
+  --text-muted: #ccd7e3;
+  --text-faint: #8fa2b8;
+
+  --accent: #3dd9c4;
+  --accent-dim: #27aa99;
+  --accent-wash: rgba(61,217,196,.18);
 
   --font-display: 'Unbounded', 'Arial Black', sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -38,6 +42,8 @@ body.theme-light {
   --accent-dim: #805f1d;
   --accent-wash: rgba(163, 126, 44, 0.18);
 }
+
+.theme-curtain { position:fixed; inset:0; z-index:900; display:grid; grid-template-columns:repeat(9,1fr); pointer-events:none; visibility:hidden; }.theme-curtain span { background:var(--accent); transform:scaleY(0); transform-origin:top; }.is-theme-changing .theme-curtain { visibility:visible; }.is-theme-changing .theme-curtain span { animation:curtain .7s var(--ease) both; }.is-theme-changing .theme-curtain span:nth-child(2){animation-delay:.04s}.is-theme-changing .theme-curtain span:nth-child(3){animation-delay:.08s}.is-theme-changing .theme-curtain span:nth-child(4){animation-delay:.12s}.is-theme-changing .theme-curtain span:nth-child(5){animation-delay:.16s}.is-theme-changing .theme-curtain span:nth-child(6){animation-delay:.2s}.is-theme-changing .theme-curtain span:nth-child(7){animation-delay:.24s}.is-theme-changing .theme-curtain span:nth-child(8){animation-delay:.28s}.is-theme-changing .theme-curtain span:nth-child(9){animation-delay:.32s}@keyframes curtain{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 * {
   box-sizing: border-box;

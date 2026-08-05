@@ -1,16 +1,16 @@
 export const TESTIMONIALS = [
   {
     quote: '“Fokus entendió nuestra marca desde la primera llamada. Los resultados llegaron más rápido de lo esperado.”',
-    name: 'Camila Rojas',
+    name: 'Diana Panqueva',
     role: 'Fundadora',
-    brand: 'Studio Alma',
+    brand: 'Vitalize Wellness',
     avatar: 'https://picsum.photos/id/64/100/100',
   },
   {
     quote: '“Estrategia clara, ejecución impecable. Sentimos que el equipo es una extensión del nuestro.”',
-    name: 'Julián Restrepo',
-    role: 'CEO',
-    brand: 'Norte Labs',
+    name: 'Mario Sánchez',
+    role: 'CFO',
+    brand: 'Mpos Global Inc.',
     avatar: 'https://picsum.photos/id/91/100/100',
   },
   {

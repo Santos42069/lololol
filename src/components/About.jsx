@@ -38,15 +38,15 @@ export default function About() {
 
         <Reveal delay={0.15} className="about__meta">
           <div className="about__meta-item">
-            <span className="about__meta-num">08+</span>
-            <span className="about__meta-label">años construyendo marcas</span>
+            <span className="about__meta-num">20+</span>
+            <span className="about__meta-label">Marcas confían en Fokus</span>
           </div>
           <div className="about__meta-item">
-            <span className="about__meta-num">120+</span>
+            <span className="about__meta-num">60+</span>
             <span className="about__meta-label">proyectos lanzados</span>
           </div>
           <div className="about__meta-item">
-            <span className="about__meta-num">15</span>
+            <span className="about__meta-num">4</span>
             <span className="about__meta-label">países alcanzados</span>
           </div>
         </Reveal>

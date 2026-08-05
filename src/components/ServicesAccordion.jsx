@@ -16,7 +16,6 @@ export default function ServicesAccordion() {
             <Reveal key={s.code} delay={i * 0.06} as="div">
               <Link to={`/servicios/${s.code.toLowerCase()}`} className="acc__row">
                 <div className="acc__row-top">
-                  <span className="acc__num">#0{i + 1}</span>
                   <h3 className="acc__title">
                     {s.title}
 

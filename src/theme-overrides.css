@@ -1,0 +1,34 @@
+/* Theme-safe surfaces and contrast for components that include imagery or overlays. */
+body.theme-light .nav__bar { background: rgba(255,255,255,.82); border-color: rgba(0,96,57,.18); }
+body.theme-light .nav--scrolled .nav__bar, body.theme-light .nav__mobile { background: rgba(248,246,238,.94); border-color: rgba(0,96,57,.2); }
+body.theme-light .nav__cta { background: var(--text); color: #fff; } body.theme-light .nav__cta:hover { background: var(--accent); color: #fff; }
+body.theme-light .hero { background: radial-gradient(60% 50% at 50% 38%, rgba(163,126,44,.2), transparent 70%), var(--bg); }
+body.theme-light .hero__ring { border-color: rgba(0,96,57,.32); box-shadow: 0 0 55px rgba(163,126,44,.12); }
+body.theme-light .hero__card, body.theme-light .portfolio__card { border-color: rgba(0,96,57,.22); box-shadow: 0 22px 50px rgba(0,96,57,.12); }
+body.theme-light .hero__card::after { background: linear-gradient(180deg, rgba(163,126,44,.15), rgba(255,255,255,.08)); }
+body.theme-light .ahero { background: radial-gradient(120% 90% at 50% 100%, rgba(163,126,44,.16), var(--bg) 60%); }
+body.theme-light .ahero__title { text-shadow: none; } body.theme-light .ahero__crumb { background: rgba(255,255,255,.75); border-color: rgba(0,96,57,.2); }
+body.theme-light .contact__hero { background: var(--bg-soft); } body.theme-light .contact__hero::before { background: radial-gradient(circle at 50% 92%, rgba(163,126,44,.28), transparent 27%), radial-gradient(circle at 50% 15%, rgba(0,96,57,.12), transparent 32%); }
+body.theme-light .contact__crumb { background: rgba(0,96,57,.1); } body.theme-light .contact__form input:focus, body.theme-light .contact__form textarea:focus { background: #fff; }
+body.theme-light .contact__card:hover { background: #fff; } body.theme-light .portfolio__hero-shade { background: linear-gradient(90deg, rgba(248,246,238,.84), rgba(248,246,238,.27) 58%, rgba(248,246,238,.55)); }
+body.theme-light .portfolio__card { background: var(--surface); } body.theme-light .test { background: linear-gradient(180deg, var(--bg), #e6efe5 50%, var(--bg)); }
+body.theme-light .story__word { color: var(--text) !important; } body.theme-light .about__meta, body.theme-light .story__stats { border-color: rgba(0,96,57,.2); }
+body.theme-light .detail__reel { background-blend-mode: multiply; } body.theme-light .detail__reel > div { color: #fff; }
+body.theme-light .team__member:hover .team__overlay { background: rgba(255,255,255,.9); color: var(--text); }
+body.theme-light .hero__card img, body.theme-light .portfolio__hero > img, body.theme-light .detail__cover img, body.theme-light .contact__photo img { filter: saturate(.85) brightness(1.08) contrast(.98); }
+
+@media (max-width: 760px) {
+  .container { padding-left: 20px; padding-right: 20px; }
+  .nav { top: 10px; padding: 0 12px; }.nav__bar { gap: 10px; padding-left: 16px; }.nav__actions { margin-left: auto; }.nav__toggle { flex-shrink: 0; }
+  .hero { min-height: 820px; padding: 104px 20px 26px; }.hero__stage { min-height: 540px; }.hero__ring { width: 116vw; height: 116vw; }.hero__title { font-size: clamp(44px, 15vw, 72px); }.hero__card--left { left: -28px; top: 2%; opacity: .7; }.hero__card--right { right: -28px; bottom: 8%; opacity: .7; }.hero__foot { padding-top: 16px; gap: 18px; }.hero__scroll { display: none; }
+  .about, .story, .acc, .projects { padding-top: 85px; padding-bottom: 70px; }.about__meta { gap: 28px; }.about__sentence { font-size: clamp(25px, 8vw, 38px); }.story__stats { gap: 24px; flex-wrap: wrap; }
+  .split { height: 210vh; }.split__revealed-text { font-size: clamp(20px, 7vw, 28px); }.split__frame { opacity: .72; }
+  .projects__wrap { height: auto; min-height: 0; margin-bottom: 20px; }.projects__card { position: relative; top: auto; height: auto; min-height: 0; }.projects__media { height: 240px; }.projects__body { padding: 26px 20px 32px; }.projects__index { display: none; }
+  .acc__row { padding: 24px 0; }.acc__row-top { gap: 12px; }.acc__title { font-size: clamp(25px, 8vw, 39px); }.acc__circle { width: 40px; height: 40px; }
+  .test { height: 260vh; }.test__card { width: min(275px, calc(100vw - 44px)); }.test__word { font-size: 16vw; }.test__eyebrow { top: 7%; width: 100%; justify-content: center; }
+  .ahero { min-height: 760px; }.ahero__title { font-size: clamp(34px, 10vw, 52px); }.story__inner { gap: 40px; }
+  .portfolio__hero { min-height: 680px; }.portfolio__hero-content { width: calc(100% - 40px); }.portfolio__hero h1 { font-size: clamp(35px, 11vw, 54px); }.package-card__prices { grid-column: 1 / -1; }.package-card__number { grid-row: span 2; }
+  .contact__hero { min-height: 610px; }.contact__hero h1 { font-size: clamp(46px, 15vw, 76px); }.contact__cards { gap: 16px; }
+  .detail__hero { min-height: 610px; padding-top: 120px; }.detail__hero h1 { font-size: clamp(38px, 12vw, 58px); }.detail__cover { height: 260px; }.detail__brief aside, .detail__service-copy aside { width: 100%; }
+  .foot { padding-top: 65px; }.foot__cols { gap: 34px; }.foot__bottom { padding-left: 20px; padding-right: 20px; }
+}

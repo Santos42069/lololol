@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom'
-import Marquee from './Marquee.jsx'
 import Reveal from './Reveal.jsx'
 import './Footer.css'
 
 const USEFUL = [
-  { label: 'Nosotros', href: '#about' },
-  { label: 'Proyectos', href: '/proyectos' },
-  { label: 'Servicios', href: '#servicios' },
+  { label: 'Nosotros', href: '/sobre-fokus' },
+  { label: 'Servicios', href: '/servicios' },
+  { label: 'Paquetes', href: '/proyectos' },
   { label: 'Contacto', href: '/contactanos' },
 ]
 
@@ -28,9 +27,9 @@ export default function Footer() {
       <div className="container foot__top">
         <Reveal className="foot__contact">
           <p className="foot__logo">fokus</p>
-          <a href="mailto:hola@fokus.agency">hola@fokus.agency</a>
-          <a href="tel:+573001234567">+57 300 123 4567</a>
-          <p>Cra. 14 #93-40, Bogotá, Colombia</p>
+          <a href="mailto:hola@fokus.agency">contact@letsfokus.com</a>
+          <a href="tel:+573001234567">+57 316 2911 187</a>
+          <p>Calle 47 #7-35, Bogotá, Colombia</p>
         </Reveal>
 
         <div className="foot__cols">
@@ -63,16 +62,11 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="foot__marquee">
-        <Marquee text="TRABAJA CON FOKUS" outline speed={26} />
-      </div>
-
       <div className="container foot__bottom">
         <p>© {new Date().getFullYear()} fokus. Todos los derechos reservados.</p>
         <p>
-          Hecho con React + Vite ·{' '}
           <Link to="/contactanos" className="foot__bottom-link">
-            hablemos de tu proyecto
+            Unirse a Fokus
           </Link>
         </p>
       </div>

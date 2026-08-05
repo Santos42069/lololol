@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import Reveal from './Reveal.jsx'
 import { PROJECTS } from '../data/projects.js'
@@ -27,6 +27,7 @@ export default function Projects() {
 }
 
 function ProjectCard({ project, index }) {
+  const navigate = useNavigate()
   const wrapRef = useRef(null)
   const { scrollYProgress } = useScroll({
     target: wrapRef,
@@ -42,6 +43,10 @@ function ProjectCard({ project, index }) {
       <motion.div
         className={`projects__card ${index % 2 === 1 ? 'projects__card--reverse' : ''}`}
         style={{ scale, filter }}
+        role="link"
+        tabIndex={0}
+        onClick={() => navigate(`/proyectos/${project.id}`)}
+        onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') navigate(`/proyectos/${project.id}`) }}
       >
         <div className="projects__media">
           <img src={project.img} alt={project.title} loading="lazy" />
@@ -67,7 +72,6 @@ function ProjectCard({ project, index }) {
             <span className="projects__cta-circle">↗</span>
           </Link>
 
-          <span className="projects__index">0{index + 1}</span>
         </div>
       </motion.div>
     </div>

@@ -186,6 +186,7 @@
   color: var(--text-faint);
 }
 
+
 @keyframes scroll-pulse {
   0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
   50% { opacity: 1; transform: scaleY(1); }

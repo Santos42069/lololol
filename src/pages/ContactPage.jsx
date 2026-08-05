@@ -1,63 +1,20 @@
+import { useEffect, useRef, useState } from 'react'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
 import { motion } from 'framer-motion'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
 import Reveal from '../components/Reveal.jsx'
+import { cleanContactValue, contactSchema } from '../lib/contactSchema.js'
 import './ContactPage.css'
+import './ContactSecurity.css'
 
-const CONTACTS = [
-  { icon: '✉', label: 'Escríbenos', lines: ['hola@fokus.agency', 'proyectos@fokus.agency'], href: 'mailto:hola@fokus.agency' },
-  { icon: '◉', label: 'Llámanos', lines: ['+57 300 123 4567', 'Lun — Vie · 9:00 — 18:00'], href: 'tel:+573001234567' },
-  { icon: '⌁', label: 'Síguenos', lines: ['Instagram · LinkedIn', 'Behance · X / Twitter'], href: '#' },
-  { icon: '⌖', label: 'Encuéntranos', lines: ['Cra. 14 #93-40', 'Bogotá, Colombia'], href: '#' },
-]
+const CONTACTS = [{ icon:'✉', label:'Escríbenos', lines:['contact@letsfokus.com','Respondemos en 48 horas'], href:'mailto:contact@letsfokus.com' },{ icon:'◉',label:'Llámanos',lines:['+57 316 2911 187','Lun — Vie · 9:00 — 18:00'],href:'tel:+573162911187' },{ icon:'⌁',label:'Síguenos',lines:['Instagram · LinkedIn','Behance · X / Twitter'],href:'#' },{ icon:'⌖',label:'Encuéntranos',lines:['Calle 47 #7-35','Bogotá, Colombia'],href:'#' }]
 
 export default function ContactPage() {
-  return (
-    <>
-      <Navbar />
-      <main className="contact">
-        <section className="contact__hero">
-          <div className="contact__orb contact__orb--one" />
-          <div className="contact__orb contact__orb--two" />
-          <motion.div className="contact__hero-content" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.15 }}>
-            <span className="eyebrow">Hablemos</span>
-            <h1>Únete a <em>fokus.</em></h1>
-            <p>Cuéntanos qué quieres mover. Nosotros ponemos la estrategia, el diseño y el impulso.</p>
-            <span className="contact__crumb">Inicio <i>—</i> Contacto</span>
-          </motion.div>
-        </section>
-
-        <section className="contact__form-section container">
-          <Reveal as="div" className="contact__form-copy">
-            <span className="eyebrow">Tu próximo paso</span>
-            <h2>Una buena conversación puede cambiarlo todo.</h2>
-            <p>Déjanos algunos detalles y volvemos contigo en menos de 48 horas.</p>
-          </Reveal>
-          <motion.form className="contact__form" onSubmit={(event) => event.preventDefault()} initial={{ opacity: 0, x: -28 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.7 }}>
-            <label>Tu nombre<input name="name" placeholder="¿Cómo te llamas?" required /></label>
-            <label>Tu correo<input name="email" type="email" placeholder="tu@email.com" required /></label>
-            <label>Cuéntanos<textarea name="message" placeholder="¿Qué proyecto tienes en mente?" rows="5" required /></label>
-            <button className="btn btn-solid" type="submit">Enviar mensaje <span className="btn-arrow">↗</span></button>
-          </motion.form>
-          <motion.div className="contact__photo" initial={{ opacity: 0, scale: 0.94 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.8, delay: 0.12 }}>
-            <img src="https://picsum.photos/id/1021/1000/1200" alt="Espacio creativo iluminado" loading="lazy" />
-            <span>FOKUS / 2026</span>
-          </motion.div>
-        </section>
-
-        <section className="contact__ways container">
-          <Reveal as="div" className="contact__ways-heading"><span className="eyebrow">Canales abiertos</span><h2>Estamos a un mensaje de distancia.</h2></Reveal>
-          <div className="contact__cards">
-            {CONTACTS.map((item, index) => (
-              <motion.a href={item.href} className="contact__card" key={item.label} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.55, delay: index * 0.08 }}>
-                <span className="contact__card-icon">{item.icon}</span><span className="contact__card-label">{item.label}</span>
-                <strong>{item.lines[0]}</strong><small>{item.lines[1]}</small><b>↗</b>
-              </motion.a>
-            ))}
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
-  )
+  const [status, setStatus] = useState(''); const [token, setToken] = useState(''); const [lastSubmit, setLastSubmit] = useState(0); const turnstileRef = useRef(null); const widgetId = useRef(null)
+  const { register, handleSubmit, reset, formState:{ errors, isSubmitting } } = useForm({ resolver:zodResolver(contactSchema), defaultValues:{ name:'',email:'',message:'',company:'',turnstileToken:'' } })
+  useEffect(() => { const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY; if (!siteKey || !turnstileRef.current) return undefined; const mount=()=>{ if(window.turnstile && widgetId.current===null) widgetId.current=window.turnstile.render(turnstileRef.current,{sitekey:siteKey,callback:setToken,'expired-callback':()=>setToken(''),theme:'auto'}) }; const script=document.createElement('script'); script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;script.defer=true;script.onload=mount;document.head.appendChild(script);return()=>script.remove() },[])
+  const submit = async (values) => { if(Date.now()-lastSubmit<8000){setStatus('Espera unos segundos antes de volver a enviar.');return} const payload={...values,name:cleanContactValue(values.name),email:cleanContactValue(values.email),message:cleanContactValue(values.message),company:cleanContactValue(values.company),turnstileToken:token}; const parsed=contactSchema.safeParse(payload); if(!parsed.success){setStatus('Revisa los campos marcados e intenta de nuevo.');return} setLastSubmit(Date.now()); try { const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(parsed.data),credentials:'same-origin'}); const result=await response.json().catch(()=>({})); if(!response.ok) throw new Error(result.message||'No fue posible enviar el mensaje.'); reset();setToken('');if(window.turnstile&&widgetId.current!==null)window.turnstile.reset(widgetId.current);setStatus('Mensaje enviado. Te responderemos pronto.') }catch(error){setStatus(error instanceof Error?error.message:'No fue posible enviar el mensaje.')} }
+  return <><Navbar /><main className="contact"><section className="contact__hero"><div className="contact__orb contact__orb--one"/><div className="contact__orb contact__orb--two"/><motion.div className="contact__hero-content" initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} transition={{duration:.8,delay:.15}}><span className="eyebrow">Hablemos</span><h1>Únete a <em>fokus.</em></h1><p>Cuéntanos qué quieres mover. Nosotros ponemos la estrategia, el diseño y el impulso.</p><span className="contact__crumb">Inicio <i>—</i> Contacto</span></motion.div></section><section className="contact__form-section container"><Reveal as="div" className="contact__form-copy"><span className="eyebrow">Tu próximo paso</span><h2>Una buena conversación puede cambiarlo todo.</h2><p>Déjanos algunos detalles y volvemos contigo en menos de 48 horas.</p></Reveal><motion.form className="contact__form" onSubmit={handleSubmit(submit)} noValidate initial={{opacity:0,x:-28}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.3}} transition={{duration:.7}}><label>Tu nombre<input {...register('name')} autoComplete="name" maxLength="80" placeholder="¿Cómo te llamas?"/>{errors.name&&<small role="alert">{errors.name.message}</small>}</label><label>Tu correo<input {...register('email')} type="email" autoComplete="email" maxLength="254" placeholder="tu@email.com"/>{errors.email&&<small role="alert">{errors.email.message}</small>}</label><label>Cuéntanos<textarea {...register('message')} maxLength="1500" placeholder="¿Qué proyecto tienes en mente?" rows="5"/>{errors.message&&<small role="alert">{errors.message.message}</small>}</label><label className="contact__honeypot" aria-hidden="true">Empresa<input {...register('company')} tabIndex="-1" autoComplete="off"/></label><input type="hidden" value={token} {...register('turnstileToken')} readOnly/><div ref={turnstileRef} className="contact__turnstile"/>{errors.turnstileToken&&<small role="alert">{errors.turnstileToken.message}</small>}<button className="btn btn-solid" type="submit" disabled={isSubmitting}>{isSubmitting?'Enviando…':'Enviar mensaje'} <span className="btn-arrow">↗</span></button>{status&&<p className="contact__status" role="status">{status}</p>}</motion.form><motion.div className="contact__photo" initial={{opacity:0,scale:.94}} whileInView={{opacity:1,scale:1}} viewport={{once:true,amount:.3}} transition={{duration:.8,delay:.12}}><img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=80" alt="Equipo de agencia digital trabajando" loading="lazy"/><span>FOKUS / 2026</span></motion.div></section><section className="contact__ways container"><Reveal as="div" className="contact__ways-heading"><span className="eyebrow">Canales abiertos</span><h2>Estamos a un mensaje de distancia.</h2></Reveal><div className="contact__cards">{CONTACTS.map((item,index)=><motion.a href={item.href} className="contact__card" key={item.label} initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.25}} transition={{duration:.55,delay:index*.08}}><span className="contact__card-icon">{item.icon}</span><span className="contact__card-label">{item.label}</span><strong>{item.lines[0]}</strong><small>{item.lines[1]}</small><b>↗</b></motion.a>)}</div></section></main><Footer /></>
 }

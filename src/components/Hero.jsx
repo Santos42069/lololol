@@ -64,11 +64,11 @@ export default function Hero() {
         >
           <span className="eyebrow hero__eyebrow">Agencia de marketing &amp; digitalización</span>
           <h1 className="hero__title">
-            FOKUS
+            DALE
             <br />
-            EN LO QUE
+            FOKUS A T
             <br />
-            IMPORTA
+            U MARCA
           </h1>
         </motion.div>
       </div>

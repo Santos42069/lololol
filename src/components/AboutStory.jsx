@@ -10,8 +10,8 @@ const PARAGRAPH =
   'de negocio — apunte exactamente hacia el mismo objetivo: el crecimiento real de tu marca.'
 
 const STATS = [
-  { value: '09', label: 'Años de experiencia' },
-  { value: '180+', label: 'Marcas impulsadas' },
+  { value: '4', label: 'Paises confían en Fokus' },
+  { value: '20+', label: 'Marcas impulsadas' },
 ]
 
 export default function AboutStory() {

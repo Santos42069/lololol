@@ -40,6 +40,8 @@
   letter-spacing: -0.02em;
 }
 
+.nav__logo img { width: 92px; height: 42px; object-fit: contain; mix-blend-mode: multiply; }
+
 .nav__logo-mark {
   width: 22px;
   height: 22px;
@@ -156,6 +158,8 @@
   .nav__bar {
     padding: 10px 10px 10px 22px;
   }
+
+  .nav__logo img { width: 82px; }
 
   .nav__mobile {
     max-height: 0;
